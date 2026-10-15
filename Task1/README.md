@@ -1,14 +1,7 @@
 # Task 1
 
-## 👥 Team Members
-* Ahmed Eltohfa
-* Abdelrahman Elsabbagh
-* Chiheb Draredja
-
----
-
 ## 📌 Project Overview
-Here we will state the progress of the project and details for the traffic light.
+Here we will state the progress of the project.
 
 ---
 
