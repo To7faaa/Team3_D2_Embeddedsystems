@@ -13,5 +13,7 @@ Here we will state the progress of the project and details for the traffic light
 ---
 
 ## 📐 Diagrams & Circuit
-![Tinkercad Simulation](assets/Tinkercad.png)
-![UML Diagram](assets/UML.png)
+<p align="center">
+  <img src="assets/Tinkercad.png" alt="Tinkercad Simulation" width="45%" />
+  <img src="assets/UML.png" alt="UML Diagram" width="45%" />
+</p>
