@@ -36,7 +36,7 @@ const unsigned long BLINK_HALF_MS    = 500UL;    // half period of a blink
 const unsigned long CAR_PREPARE_MS   = 2000UL;   // car red + yellow
 
 // ---------- States ----------
-enum State : uint8_t {
+enum State {
   CAR_GREEN,    // cars go, pedestrians wait
   CAR_YELLOW,   // cars prepare to stop
   PED_GREEN,    // pedestrians cross, cars stopped
@@ -67,8 +67,11 @@ void setLights(bool carRed, bool carYellow, bool carGreen,
 }
 
 // Entry actions: executed exactly once when a state is entered.
-void enterState(State next) {
-  state = next;
+// The parameter is a uint8_t on purpose: the Arduino/Tinkercad preprocessor
+// generates function prototypes at the top of the file, before the enum State
+// exists, so a parameter of type State would not compile there.
+void enterState(uint8_t next) {
+  state = (State)next;
   stateStart = millis();
 
   switch (state) {

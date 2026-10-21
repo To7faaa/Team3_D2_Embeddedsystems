@@ -182,6 +182,9 @@ car green together with pedestrian green) makes the tests fail, so they do detec
 
 ## Notes
 
+* `enterState()` takes a `uint8_t` instead of `State` in the code (the model shows
+  `State`). Tinkercad and the Arduino IDE generate function prototypes at the top of the
+  file, before `enum State` is declared, so a `State` parameter does not compile there.
 * Real hardware: use a 10 kΩ pull-down resistor for the button, otherwise a large current
   flows through a low-value resistor while the button is pressed.
 * A short all-red phase (both lights red for about 1 s) could be added for extra
