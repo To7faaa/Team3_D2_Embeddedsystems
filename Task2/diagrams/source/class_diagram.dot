@@ -1,0 +1,76 @@
+// UML class diagram: traffic light with pedestrian crossing (Task 2)
+// Render: dot -Tpng -Gdpi=200 class_diagram.dot -o ../class_diagram.png
+digraph ClassDiagram {
+  graph [rankdir=TB, fontname="DejaVu Sans", pad=0.4, nodesep=0.6, ranksep=1.0,
+         bgcolor=white, labelloc=t, fontsize=20,
+         label=<<B>Class diagram: traffic light with pedestrian crossing</B>>];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=12];
+  edge  [fontname="DejaVu Sans", fontsize=12, color="#2D3A4F", fontcolor="#1B2433", penwidth=1.4];
+
+  Controller [label=<
+    <TABLE BORDER="2" COLOR="#2D3A4F" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#EAF0FF" ALIGN="CENTER" CELLPADDING="9"><B><FONT POINT-SIZE="15">TrafficLightController</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- state : State = CAR_GREEN</TD></TR>
+      <TR><TD ALIGN="LEFT">- stateStart : unsigned long = 0</TD></TR>
+      <TR><TD ALIGN="LEFT">- lastBlinkToggle : unsigned long = 0</TD></TR>
+      <TR><TD ALIGN="LEFT">- pedBlinkOn : bool = true</TD></TR>
+      <TR><TD ALIGN="LEFT">- pedRequested : bool = false</TD></TR>
+      <TR><TD ALIGN="LEFT">- CAR_GREEN_MIN_MS : unsigned long = 10000 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- CAR_YELLOW_MS : unsigned long = 5000 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- PED_GREEN_MS : unsigned long = 10000 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- PED_BLINK_MS : unsigned long = 3000 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- BLINK_HALF_MS : unsigned long = 500 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- CAR_PREPARE_MS : unsigned long = 2000 {readOnly}</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ setup() : void</TD></TR>
+      <TR><TD ALIGN="LEFT">+ loop() : void</TD></TR>
+      <TR><TD ALIGN="LEFT">- enterState(next : State) : void</TD></TR>
+      <TR><TD ALIGN="LEFT">- readButton() : void</TD></TR>
+      <TR><TD ALIGN="LEFT">- setLights(carRed, carYellow, carGreen,</TD></TR>
+      <TR><TD ALIGN="LEFT">        pedRed, pedGreen : bool) : void</TD></TR>
+    </TABLE>>];
+
+  CarLight [label=<
+    <TABLE BORDER="2" COLOR="#2D3A4F" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#E3F5E6" ALIGN="CENTER" CELLPADDING="9"><B><FONT POINT-SIZE="15">CarLight</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- redPin : uint8_t = 2 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- yellowPin : uint8_t = 3 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- greenPin : uint8_t = 4 {readOnly}</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ show(red, yellow, green : bool) : void</TD></TR>
+    </TABLE>>];
+
+  PedestrianLight [label=<
+    <TABLE BORDER="2" COLOR="#2D3A4F" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#FDE4E4" ALIGN="CENTER" CELLPADDING="9"><B><FONT POINT-SIZE="15">PedestrianLight</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- redPin : uint8_t = 5 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- greenPin : uint8_t = 6 {readOnly}</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ show(red, green : bool) : void</TD></TR>
+    </TABLE>>];
+
+  PushButton [label=<
+    <TABLE BORDER="2" COLOR="#2D3A4F" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#FFF6CC" ALIGN="CENTER" CELLPADDING="9"><B><FONT POINT-SIZE="15">PushButton</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- pin : uint8_t = 13 {readOnly}</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ isPressed() : bool</TD></TR>
+    </TABLE>>];
+
+  State [label=<
+    <TABLE BORDER="2" COLOR="#2D3A4F" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#EEEEEE" ALIGN="CENTER" CELLPADDING="9"><FONT POINT-SIZE="12">«enumeration»</FONT><BR/><B><FONT POINT-SIZE="15">State</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">CAR_GREEN</TD></TR>
+      <TR><TD ALIGN="LEFT">CAR_YELLOW</TD></TR>
+      <TR><TD ALIGN="LEFT">PED_GREEN</TD></TR>
+      <TR><TD ALIGN="LEFT">PED_BLINK</TD></TR>
+      <TR><TD ALIGN="LEFT">CAR_PREPARE</TD></TR>
+    </TABLE>>];
+
+  // composition: the controller owns its lights and its button
+  Controller -> CarLight        [dir=back, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1", labeldistance=2.2];
+  Controller -> PedestrianLight [dir=back, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1", labeldistance=2.2];
+  Controller -> PushButton      [dir=back, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="1", labeldistance=2.2];
+
+  // dependency on the enumeration
+  Controller -> State [style=dashed, arrowhead=open, label="  «use»  "];
+
+  {rank=same; Controller; State}
+  {rank=same; CarLight; PedestrianLight; PushButton}
+}
