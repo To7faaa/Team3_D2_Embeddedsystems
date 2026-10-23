@@ -1,6 +1,22 @@
-# Team3_D2_Embeddedsystems
+# Team 3: Traffic light
 
-## 👥 Team Members
+Project of the Embedded Systems Lab at Hochschule Hamm-Lippstadt. We build a traffic light
+step by step: first we simulate it in Tinkercad Circuits with an Arduino Uno, then we
+describe it with UML diagrams and program it in C++.
+
+## Team
+
 * Ahmed Eltohfa
 * Abdelrahman Elsabbagh
 * Chiheb Draredja
+
+## Tasks
+
+| Task | What we built | Folder |
+|------|---------------|--------|
+| 1 | A traffic light for cars with red, yellow and green LEDs on a timer | [`Task1`](Task1/) |
+| 2 | The same traffic light with a pedestrian light and a push button | [`Task2`](Task2/) |
+
+Each folder has its own README with the circuit, the diagrams and a short explanation. The code
+is in the `src` folder of each task and can be opened directly in the Arduino IDE or pasted into
+Tinkercad Circuits.
