@@ -1,0 +1,77 @@
+// State machine of the Task 2 sketch (traffic_light_pedestrian.ino)
+// Render:  dot -Tpng -Gdpi=170 state_machine.dot -o ../state_machine.png
+//
+// Every state corresponds to a block of loop(). The outputs of a state are the
+// digitalWrite() calls at the beginning of that block, the times are the
+// delay() / while-loop times of the sketch.
+digraph StateMachine {
+  graph [rankdir=TB, fontname="DejaVu Sans", pad=0.4, nodesep=0.9, ranksep=0.8,
+         bgcolor=white, labelloc=t, fontsize=20,
+         label=<<B>State machine: traffic light with pedestrian crossing</B><BR/><FONT POINT-SIZE="12">after(t) = time that has passed since the state was entered</FONT><BR/><FONT POINT-SIZE="10"> </FONT>>];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=12];
+  edge  [fontname="DejaVu Sans", fontsize=12, color="#2D3A4F", fontcolor="#1B2433", arrowsize=0.9, penwidth=1.4];
+
+  init [shape=circle, style=filled, fillcolor="#1B2433", label="", width=0.28, fixedsize=true];
+
+  CarsGo [label=<
+    <TABLE BORDER="2" COLOR="#2E7D32" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#E3F5E6" STYLE="rounded">
+      <TR><TD><B><FONT POINT-SIZE="15">CarsGo</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">entry / car green ON, car yellow OFF, car red OFF</TD></TR>
+      <TR><TD ALIGN="LEFT">        pedestrian green OFF, pedestrian red ON</TD></TR>
+      <TR><TD ALIGN="LEFT">do / read the button (pin 13) in a loop</TD></TR>
+    </TABLE>>];
+
+  GreenBlink [label=<
+    <TABLE BORDER="2" COLOR="#2E7D32" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#EEF8EF" STYLE="rounded">
+      <TR><TD><B><FONT POINT-SIZE="15">GreenBlink</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">do / 2 times: car green OFF 500 ms,</TD></TR>
+      <TR><TD ALIGN="LEFT">                car green ON 500 ms</TD></TR>
+    </TABLE>>];
+
+  ShortYellow [label=<
+    <TABLE BORDER="2" COLOR="#B8860B" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#FFF6CC" STYLE="rounded">
+      <TR><TD><B><FONT POINT-SIZE="15">ShortYellow</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">entry / car green OFF, car yellow ON</TD></TR>
+    </TABLE>>];
+
+  NormalYellow [label=<
+    <TABLE BORDER="2" COLOR="#B8860B" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#FFF6CC" STYLE="rounded">
+      <TR><TD><B><FONT POINT-SIZE="15">NormalYellow</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">entry / car green OFF, car yellow ON</TD></TR>
+    </TABLE>>];
+
+  PedestriansCross [label=<
+    <TABLE BORDER="2" COLOR="#C62828" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#FDE4E4" STYLE="rounded">
+      <TR><TD><B><FONT POINT-SIZE="15">PedestriansCross</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">entry / car yellow OFF, car red ON</TD></TR>
+      <TR><TD ALIGN="LEFT">        pedestrian red OFF, pedestrian green ON</TD></TR>
+    </TABLE>>];
+
+  PedestrianWarning [label=<
+    <TABLE BORDER="2" COLOR="#C62828" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#FDE4E4" STYLE="rounded">
+      <TR><TD><B><FONT POINT-SIZE="15">PedestrianWarning</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">do / 3 times: pedestrian green OFF 500 ms,</TD></TR>
+      <TR><TD ALIGN="LEFT">                pedestrian green ON 500 ms</TD></TR>
+    </TABLE>>];
+
+  CarsGetReady [label=<
+    <TABLE BORDER="2" COLOR="#E65100" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" BGCOLOR="#FFE9D6" STYLE="rounded">
+      <TR><TD><B><FONT POINT-SIZE="15">CarsGetReady</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">entry / pedestrian green OFF, pedestrian red ON</TD></TR>
+      <TR><TD ALIGN="LEFT">        car red OFF, car yellow ON</TD></TR>
+      <TR><TD ALIGN="LEFT">exit / car yellow OFF</TD></TR>
+    </TABLE>>];
+
+  init -> CarsGo;
+
+  CarsGo           -> GreenBlink       [label="  button pressed  \l  (HIGH on pin 13)  \l"];
+  CarsGo           -> NormalYellow     [label="  after(10 s),  \l  no press  \l"];
+  GreenBlink       -> ShortYellow      [label="  after(2 s)  "];
+  ShortYellow      -> PedestriansCross [label="  after(2 s)  "];
+  NormalYellow     -> PedestriansCross [label="  after(5 s)  "];
+  PedestriansCross -> PedestrianWarning [label="  after(10 s)  "];
+  PedestrianWarning -> CarsGetReady    [label="  after(3 s)  "];
+  CarsGetReady:e   -> CarsGo:e         [label="  after(2 s)  ", constraint=false];
+
+  {rank=same; GreenBlink; NormalYellow}
+}

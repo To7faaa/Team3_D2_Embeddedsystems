@@ -1,0 +1,66 @@
+// Class diagram of the Task 2 sketch (traffic_light_pedestrian.ino)
+// Render:  dot -Tpng -Gdpi=170 class_diagram.dot -o ../class_diagram.png
+//
+// TrafficLightSystem lists exactly what the sketch contains: six pin constants
+// plus setup() and loop(). The three parts below are the physical components
+// of the Tinkercad circuit, each reached through the pin constants.
+digraph ClassDiagram {
+  graph [rankdir=TB, fontname="DejaVu Sans", pad=0.4, nodesep=0.7, ranksep=1.1,
+         bgcolor=white, labelloc=t, fontsize=20,
+         label=<<B>Class diagram: traffic light with pedestrian crossing</B><BR/><FONT POINT-SIZE="10"> </FONT>>];
+  node  [shape=plain, fontname="DejaVu Sans", fontsize=12];
+  edge  [fontname="DejaVu Sans", fontsize=12, color="#2D3A4F", fontcolor="#1B2433", penwidth=1.4];
+
+  System [label=<
+    <TABLE BORDER="2" COLOR="#2D3A4F" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#EAF0FF" ALIGN="CENTER" CELLPADDING="9"><FONT POINT-SIZE="11">«sketch»</FONT><BR/><B><FONT POINT-SIZE="15">TrafficLightSystem</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- carRed : int = 2 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- carYellow : int = 3 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- carGreen : int = 4 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- pedRed : int = 5 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- pedGreen : int = 6 {readOnly}</TD></TR>
+      <TR><TD ALIGN="LEFT">- buttonPin : int = 13 {readOnly}</TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">+ setup() : void</TD></TR>
+      <TR><TD ALIGN="LEFT">+ loop() : void</TD></TR>
+    </TABLE>>];
+
+  CarLight [label=<
+    <TABLE BORDER="2" COLOR="#2D3A4F" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#E3F5E6" ALIGN="CENTER" CELLPADDING="9"><FONT POINT-SIZE="11">«hardware»</FONT><BR/><B><FONT POINT-SIZE="15">CarLight</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- redPin : int = 2</TD></TR>
+      <TR><TD ALIGN="LEFT">- yellowPin : int = 3</TD></TR>
+      <TR><TD ALIGN="LEFT">- greenPin : int = 4</TD></TR>
+    </TABLE>>];
+
+  PedestrianLight [label=<
+    <TABLE BORDER="2" COLOR="#2D3A4F" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#FDE4E4" ALIGN="CENTER" CELLPADDING="9"><FONT POINT-SIZE="11">«hardware»</FONT><BR/><B><FONT POINT-SIZE="15">PedestrianLight</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- redPin : int = 5</TD></TR>
+      <TR><TD ALIGN="LEFT">- greenPin : int = 6</TD></TR>
+    </TABLE>>];
+
+  PushButton [label=<
+    <TABLE BORDER="2" COLOR="#2D3A4F" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+      <TR><TD BGCOLOR="#FFF6CC" ALIGN="CENTER" CELLPADDING="9"><FONT POINT-SIZE="11">«hardware»</FONT><BR/><B><FONT POINT-SIZE="15">PushButton</FONT></B></TD></TR><HR/>
+      <TR><TD ALIGN="LEFT">- pin : int = 13</TD></TR>
+    </TABLE>>];
+
+  Note [shape=note, style=filled, fillcolor="#FBFBF3", color="#8A93A3", fontsize=11, label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="2">
+      <TR><TD ALIGN="LEFT">The sketch is one file without its own classes.</TD></TR>
+      <TR><TD ALIGN="LEFT">The three «hardware» classes are the parts of the</TD></TR>
+      <TR><TD ALIGN="LEFT">Tinkercad circuit. The sketch reaches them with</TD></TR>
+      <TR><TD ALIGN="LEFT">digitalWrite() / digitalRead() on the pin constants.</TD></TR>
+      <TR><TD ALIGN="LEFT"> </TD></TR>
+      <TR><TD ALIGN="LEFT">loop() also uses two local variables:</TD></TR>
+      <TR><TD ALIGN="LEFT">startTime : unsigned long, buttonPressed : bool</TD></TR>
+    </TABLE>>];
+
+  System -> CarLight        [arrowhead=open, taillabel="1", headlabel="1", labeldistance=2.4, label="  drives  "];
+  System -> PedestrianLight [arrowhead=open, taillabel="1", headlabel="1", labeldistance=2.4, label="  drives  "];
+  System -> PushButton      [arrowhead=open, taillabel="1", headlabel="1", labeldistance=2.4, label="  reads  "];
+  System -> Note            [style=dashed, arrowhead=none, color="#8A93A3"];
+
+  {rank=same; System; Note}
+  {rank=same; CarLight; PedestrianLight; PushButton}
+}
