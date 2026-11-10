@@ -16,6 +16,8 @@ describe it with UML diagrams and program it in C++.
 |------|---------------|--------|
 | 1 | A traffic light for cars with red, yellow and green LEDs on a timer | [`Task1`](Task1/) |
 | 2 | The same traffic light with a pedestrian light and a push button | [`Task2`](Task2/) |
+| 3 | The hardware of task 1 | [`Task3`](Task3/) |
+| 4 | The hardware of task 2  | [`Task4`](Task4/) |
 
 Each folder has its own README with the circuit, the diagrams and a short explanation. The code
 is in the `src` folder of each task and can be opened directly in the Arduino IDE or pasted into
