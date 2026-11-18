@@ -86,11 +86,7 @@ states of the state machine.
 
 ## Try it yourself
 
-1. Open [Tinkercad Circuits](https://www.tinkercad.com/circuits) and build the circuit from the
-   screenshot above, or open the Arduino IDE with an Uno.
-2. Copy the contents of
-   [`traffic_light_pedestrian.ino`](src/traffic_light_pedestrian/traffic_light_pedestrian.ino)
-   into the code editor.
+1. Open [Tinkercad Circuits](https://www.tinkercad.com/things/3aaaFQTtV8r-shiny-turing-kasi) .
 3. Start the simulation. The car light is green and the pedestrian light is red.
 4. Click the push button and watch the lights change.
 
