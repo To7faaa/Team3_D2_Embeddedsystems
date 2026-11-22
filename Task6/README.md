@@ -63,5 +63,5 @@ stateDiagram-v2
 
 ## Files
 
-- `CAR_ARDUINO_SLAVE.ino` – master sketch (pedestrian board)
+- `Task6/src/CAR_ARDUINO_SLAVE.ino` – master sketch (pedestrian board)
 - `car_slave.ino` – slave sketch (car board)
