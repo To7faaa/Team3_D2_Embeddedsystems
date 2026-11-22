@@ -63,5 +63,5 @@ stateDiagram-v2
 
 ## Files
 
-- `pedestrian_master.ino` – master sketch (pedestrian board)
+- `CAR_ARDUINO_SLAVE.ino` – master sketch (pedestrian board)
 - `car_slave.ino` – slave sketch (car board)
