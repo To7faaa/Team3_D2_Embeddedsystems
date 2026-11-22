@@ -18,6 +18,8 @@ describe it with UML diagrams and program it in C++.
 | 2 | The same traffic light with a pedestrian light and a push button | [`Task2`](Task2/) |
 | 3 | The hardware of task 1 | [`Task3`](Task3/) |
 | 4 | The hardware of task 2  | [`Task4`](Task4/) |
+| 5 | The presentation  | [`Task5`](Task5/) |
+| 6 | Connecting the pedestrian light with the traffic light using Master-Slave connection  | [`Task6`](Task6/) |
 
 Each folder has its own README with the circuit, the diagrams and a short explanation. The code
 is in the `src` folder of each task and can be opened directly in the Arduino IDE or pasted into
