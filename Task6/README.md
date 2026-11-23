@@ -65,3 +65,4 @@ stateDiagram-v2
 
 * [`src/PEDESTRIAN_ARDUINO_MASTER.ino`](src/PEDESTRIAN_ARDUINO_MASTER.ino) – master sketch (pedestrian board)
 * [`src/CAR_ARDUINO_SLAVE.ino`](src/CAR_ARDUINO_SLAVE.ino) – slave sketch (car board)
+* [`uml.md`](uml.md) – Diagrams (class diagram-state diagram-sequence diagram)
