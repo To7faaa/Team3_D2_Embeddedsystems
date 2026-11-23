@@ -158,10 +158,3 @@ sequenceDiagram
     Master->>PedLight: red ON
 ```
 
----
-
-## Files
-
-- `pedestrian_master.ino` – master sketch (pedestrian board)
-- `car_slave.ino` – slave sketch (car board)
-- `README.md` – task description
