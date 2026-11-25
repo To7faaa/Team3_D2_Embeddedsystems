@@ -66,3 +66,7 @@ stateDiagram-v2
 * [`src/PEDESTRIAN_ARDUINO_MASTER.ino`](src/PEDESTRIAN_ARDUINO_MASTER.ino) – master sketch (pedestrian board)
 * [`src/CAR_ARDUINO_SLAVE.ino`](src/CAR_ARDUINO_SLAVE.ino) – slave sketch (car board)
 * [`uml.md`](uml.md) – Diagrams (class diagram-state diagram-sequence diagram)
+
+## Photos and videos for simulation and the hardware
+* [`Assets/TInkercad_Master&Slave.png`](Assets/TInkercad_Master&Slave.png) – Tinkercad simulation
+* [`Assets/Task6_hardware.MOV`](Assets/Task6_hardware.MOV) – Hardware video
