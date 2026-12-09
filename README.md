@@ -7,9 +7,9 @@ describe it with UML diagrams and program it in C++.
 ## Team
 | Name | Matriculation Number|
 |------|---------------|
-| * Ahmed Eltohfa | 1240556 |
-| * Abdelrahman Elsabbagh | 1241956 |
-| * Chiheb Draredja | 1233865 |
+| Ahmed Eltohfa | 1240556 |
+| Abdelrahman Elsabbagh | 1241956 |
+| Chiheb Draredja | 1233865 |
 
 ## Tasks
 
