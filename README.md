@@ -5,10 +5,11 @@ step by step: first we simulate it in Tinkercad Circuits with an Arduino Uno, th
 describe it with UML diagrams and program it in C++.
 
 ## Team
-
-* Ahmed Eltohfa
-* Abdelrahman Elsabbagh
-* Chiheb Draredja
+| Name | Matriculation Number|
+|------|---------------|
+| * Ahmed Eltohfa | 1240556 |
+| * Abdelrahman Elsabbagh | 1241956 |
+| * Chiheb Draredja | 1233865 |
 
 ## Tasks
 
@@ -20,6 +21,7 @@ describe it with UML diagrams and program it in C++.
 | 4 | The hardware of task 2  | [`Task4`](Task4/) |
 | 5 | The presentation  | [`Task5`](Task5/) |
 | 6 | Connecting the pedestrian light with the traffic light using Master-Slave connection  | [`Task6`](Task6/) |
+| 7 | Dual-Sensor Traffic Light Detection  | [`Task7`](Task7/) |
 
 Each folder has its own README with the circuit, the diagrams and a short explanation. The code
 is in the `src` folder of each task and can be opened directly in the Arduino IDE or pasted into
