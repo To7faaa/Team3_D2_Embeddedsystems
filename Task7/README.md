@@ -38,4 +38,4 @@ The loop runs every **200 ms** and evaluates both sensors using a logical OR (`u
 
 ## Photos and videos for simulation and the hardware
 
-- [`Assets/Task7_video.mp4`](Assets/video.mp4) – hardware video
+- [`Assets/Task7_Video.mp4`](Assets/Task7_Video.mp4) – hardware video
