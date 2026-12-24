@@ -6,7 +6,7 @@ This task uses one Arduino Uno to control a junction with a main road, a side ro
 
 The main goal is to understand how a state machine with `millis()` can control timed signals while still reading a button, without using `delay()`.
 
-![Animated junction showing the traffic lights and the pedestrian crossing](Assets/junction.svg)
+![Animated junction showing the traffic lights and the pedestrian crossing](Assets/T_intersection_Animation.svg)
 
 ## Pin Connections
 
@@ -56,9 +56,9 @@ Without a button press, `ALL_RED_2` goes straight back to `MAIN_GO` and the thre
 
 ## Simulation
 
-![Tinkercad circuit](Assets/Tinkercad.png)
+![Tinkercad circuit](Assets/TinkerCad_Last_Task.png)
 
 ## Files
 
-- [`SRC/Traffic_Light.ino`](SRC/Traffic_Light.ino) – Arduino sketch
+- [`SRC/Traffic_Light.ino`](SRC/T-intersection.ino) – Arduino sketch
 - [`uml.md`](uml.md) – UML diagrams (class, state machine and sequence)
