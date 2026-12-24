@@ -23,8 +23,10 @@ describe it with UML diagrams and program it in C++.
 | 6 | Connecting the pedestrian light with the traffic light using Master-Slave connection  | [`Task6`](Task6/) |
 | 7 | Dual-Sensor Traffic Light Detection  | [`Task7`](Task7/) |
 | 8 | Speed Detection with an Ultrasonic Sensor | [`Task8`](Task8/) |
+| 9 | Traffic Light Junction with Pedestrian Crossing | [`Task9`](Task9/) |
 
 
 Each folder has its own README with the circuit, the diagrams and a short explanation. The code
 is in the `src` folder of each task and can be opened directly in the Arduino IDE or pasted into
 Tinkercad Circuits.
+
