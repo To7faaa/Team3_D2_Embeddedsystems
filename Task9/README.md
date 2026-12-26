@@ -60,5 +60,5 @@ Without a button press, `ALL_RED_2` goes straight back to `MAIN_GO` and the thre
 
 ## Files
 
-- [`SRC/Traffic_Light.ino`](SRC/T-intersection.ino) – Arduino sketch
+- [`SRC/T-intersection.ino`](SRC/T-intersection.ino) – Arduino sketch
 - [`uml.md`](uml.md) – UML diagrams (class, state machine and sequence)
